@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PSA | License: WB-10-0196452</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background: #FFD700; font-family: 'Outfit', sans-serif; margin: 0; overflow-x: hidden; }
+        .license-header { background: #ff0000; color: #fff; text-align: center; padding: 10px; font-size: 18px; font-weight: 900; border-bottom: 4px solid #000; position: sticky; top: 0; z-index: 100; }
+        
+        /* 3D Offer Slider */
+        .slider-container { width: 100%; height: 180px; perspective: 1000px; margin: 15px 0; }
+        .slider-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.8s; }
+        .slide { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; overflow: hidden; border: 3px solid #004fb3; }
+        
+        /* Categories */
+        .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 15px; }
+        .cat-card { background: #fff; border: 2.5px solid #004fb3; border-radius: 15px; padding: 12px 5px; text-align: center; box-shadow: 3px 3px 0px #004fb3; cursor: pointer; transition: 0.2s; min-height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .cat-card:active { transform: scale(0.95); }
+        .cat-card i { font-size: 24px; color: #004fb3; margin-bottom: 5px; }
+        .cat-card span { font-size: 11px; font-weight: 800; }
+
+        /* Hiring Button */
+        .hiring-btn { background: #000; color: #FFD700; padding: 12px; margin: 0 15px; border-radius: 12px; font-weight: 900; text-align: center; border: 2px solid #fff; animation: pulse 2s infinite; cursor: pointer; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+        /* Admin UI */
+        #admin-panel { display: none; position: fixed; inset: 0; background: #f0f2f5; z-index: 5000; overflow-y: auto; padding-bottom: 50px; }
+        .admin-card { background: #fff; margin: 10px; border-radius: 15px; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-left: 5px solid #004fb3; }
+        
+        /* Chat & Modal */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; padding: 15px; }
+        #chat-window { display: none; position: fixed; bottom: 90px; right: 15px; left: 15px; height: 75vh; background: #e5ddd5; border: 3px solid #004fb3; border-radius: 20px; z-index: 3000; flex-direction: column; }
+    </style>
+</head>
+<body class="pb-24">
+
+    <div class="license-header uppercase">License No: WB-10-0196452</div>
+
+    <header class="p-4 text-center">
+        <img id="app-logo" src="https://cdn-icons-png.flaticon.com/512/3534/3534033.png" class="w-20 h-20 mx-auto mb-2 border-4 border-blue-900 rounded-2xl bg-white shadow-lg">
+        <h1 class="text-3xl font-black text-blue-900 leading-none">PUBLIC SERVICES<br>AGENCY</h1>
+    </header>
+
+    <div class="slider-container px-4">
+        <div id="offer-slider" class="slider-inner">
+            <div class="slide"><img src="https://img.freepik.com/free-vector/special-offer-modern-sale-banner-template_1017-20667.jpg" class="w-full h-full object-cover"></div>
+            <div class="slide" style="transform: rotateY(180deg)"><img src="https://img.freepik.com/free-vector/flat-sale-banner-with-photo-template_23-2149026954.jpg" class="w-full h-full object-cover"></div>
+        </div>
+    </div>
+
+    <div class="hiring-btn" onclick="openForm('PSA Hiring (Job)', true)">
+        🚀 জরুরি ভিত্তিতে লোক চাই! আমাদের কোম্পানিতে কাজ করতে ক্লিক করুন
+    </div>
+
+    <div id="main-grid" class="cat-grid">
+        <div class="cat-card bg-blue-900 text-white" onclick="openForm('চাকরি খুঁজুন (Job Search)', true)"><i class="fas fa-user-tie text-white"></i><span>চাকরি খুঁজুন</span></div>
+        <div class="cat-card bg-blue-900 text-white" onclick="openForm('পণ্য কেনাবেচা (Selling)', true)"><i class="fas fa-shopping-cart text-white"></i><span>কেনাবেচা</span></div>
+        </div>
+
+    <div id="admin-panel">
+        <div class="bg-blue-900 p-5 text-white flex justify-between items-center sticky top-0">
+            <h2 class="font-black text-xl">CHAIRMAN PANEL</h2>
+            <button onclick="location.reload()" class="bg-red-500 px-4 py-2 rounded-xl text-xs">LOGOUT</button>
+        </div>
+        
+        <div class="admin-card">
+            <h3 class="font-bold mb-2">Change App Logo</h3>
+            <input type="file" id="logo-input" class="mb-2 text-xs">
+            <button onclick="updateLogo()" class="bg-blue-900 text-white px-4 py-2 rounded-lg w-full font-bold">Save New Logo</button>
+        </div>
+
+        <div id="admin-data-list">
+            <h3 class="p-4 font-black text-blue-900 underline">Customer Requests & Submissions:</h3>
+            </div>
+
+        <div id="admin-chat-list">
+            <h3 class="p-4 font-black text-blue-900 underline">Live Chats:</h3>
+            </div>
+    </div>
+
+    <div id="form-modal" class="modal">
+        <div class="bg-white p-6 rounded-2xl w-full max-w-sm border-4 border-blue-900">
+            <h2 id="form-title" class="font-black text-xl mb-4 text-blue-900">Request Form</h2>
+            <input type="text" id="u-name" placeholder="আপনার নাম" class="w-full border-2 border-blue-900 p-3 rounded-xl mb-3 outline-none">
+            <input type="number" id="u-phone" placeholder="ফোন নাম্বার" class="w-full border-2 border-blue-900 p-3 rounded-xl mb-3 outline-none">
+            <textarea id="u-desc" placeholder="বিস্তারিত লিখুন..." class="w-full border-2 border-blue-900 p-3 rounded-xl mb-3 outline-none"></textarea>
+            <div id="photo-sec" class="hidden">
+                <p class="text-[10px] font-bold text-red-600 mb-1 uppercase">Upload Photo/CV:</p>
+                <input type="file" id="u-photo" class="mb-3 text-xs">
+            </div>
+            <div class="flex gap-2">
+                <button onclick="submitForm()" class="bg-blue-900 text-white flex-1 py-3 rounded-xl font-bold">SUBMIT</button>
+                <button onclick="closeModal()" class="bg-gray-200 px-4 rounded-xl">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-window" class="flex">
+        <div class="bg-[#075e54] p-4 text-white font-bold flex justify-between rounded-t-xl">
+            <span>PSA Support</span>
+            <button onclick="toggleChat()">✕</button>
+        </div>
+        <div id="chat-box" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2"></div>
+        <div class="p-3 bg-white flex gap-2">
+            <input type="text" id="chat-msg" placeholder="Type..." class="flex-1 border-2 border-blue-900 px-4 rounded-full">
+            <button onclick="sendChat()" class="bg-[#075e54] text-white p-3 rounded-full"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-0 left-0 right-0 h-20 bg-blue-900 flex items-center justify-around z-[4000] rounded-t-[30px] shadow-2xl">
+        <button onclick="location.reload()" class="text-white text-2xl"><i class="fas fa-home"></i></button>
+        <button onclick="toggleChat()" class="w-20 h-20 bg-white text-blue-900 rounded-full -mt-12 border-4 border-blue-900 flex items-center justify-center text-4xl shadow-xl animate-bounce"><i class="fas fa-comments"></i></button>
+        <button onclick="adminAccess()" class="text-white text-2xl"><i class="fas fa-user-shield"></i></button>
+    </nav>
+
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyATxne5IejhbvXQ4nRAI_ggfR1LzSrx1Fo",
+            authDomain: "sasta-bazaar-5a1f6.firebaseapp.com",
+            databaseURL: "https://sasta-bazaar-5a1f6-default-rtdb.firebaseio.com",
+            projectId: "sasta-bazaar-5a1f6",
+            storageBucket: "sasta-bazaar-5a1f6.firebasestorage.app",
+            messagingSenderId: "109171472455",
+            appId: "1:109171472455:web:e1a20952f4bcb56e0a5962"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        let myID = localStorage.getItem('psa_id') || 'U-' + Date.now();
+        localStorage.setItem('psa_id', myID);
+
+        // Slider Logic
+        let angle = 0;
+        setInterval(() => {
+            angle += 180;
+            document.getElementById('offer-slider').style.transform = `rotateY(${angle}deg)`;
+        }, 3000);
+
+        // Logo System
+        db.ref('settings/logo').on('value', snap => { if(snap.val()) document.getElementById('app-logo').src = snap.val(); });
+        function updateLogo() {
+            const file = document.getElementById('logo-input').files[0];
+            const reader = new FileReader();
+            reader.onload = (e) => db.ref('settings/logo').set(e.target.result);
+            reader.readAsDataURL(file);
+            alert("Logo Updated!");
+        }
+
+        // Categories (15 + 2 = 17)
+        const cats = [
+            {n:"কাজের লোক", i:"fa-broom"}, {n:"বাচ্চা দেখাশোনা", i:"fa-baby"}, {n:"এসি সার্ভিসিং", i:"fa-snowflake"},
+            {n:"রুম রেন্ট", i:"fa-door-open"}, {n:"প্রপার্টি সেল", i:"fa-building"}, {n:"ড্রাইভার ভাড়া", i:"fa-car-side"},
+            {n:"ইলেকট্রিশিয়ান", i:"fa-bolt"}, {n:"প্লাম্বার", i:"fa-faucet"}, {n:"রাজমিস্ত্রি", i:"fa-trowel-bricks"},
+            {n:"মেকানিক", i:"fa-tools"}, {n:"বাইক বুকিং", i:"fa-motorcycle"}, {n:"গাড়ি বুকিং", i:"fa-car"},
+            {n:"ডকুমেন্টস", i:"fa-file-invoice"}, {n:"দেশি খাবার", i:"fa-utensils"}, {n:"শাক-সবজি", i:"fa-leaf"}
+        ];
+        cats.forEach(c => {
+            document.getElementById('main-grid').innerHTML += `
+                <div class="cat-card" onclick="openForm('${c.n}')"><i class="fas ${c.i}"></i><span>${c.n}</span></div>`;
+        });
+
+        // Form Logic
+        let activeCat = "";
+        function openForm(c, special=false) {
+            activeCat = c; document.getElementById('form-title').innerText = c;
+            document.getElementById('photo-sec').style.display = special ? 'block' : 'none';
+            document.getElementById('form-modal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('form-modal').style.display = 'none'; }
+        
+        function submitForm() {
+            const name = document.getElementById('u-name').value;
+            const phone = document.getElementById('u-phone').value;
+            const desc = document.getElementById('u-desc').value;
+            const photoFile = document.getElementById('u-photo').files[0];
+            const data = { cat: activeCat, name, phone, desc, time: Date.now(), uid: myID };
+
+            if(photoFile) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    data.photo = e.target.result;
+                    db.ref('orders').push(data);
+                    alert("Submitted!"); closeModal();
+                };
+                reader.readAsDataURL(photoFile);
+            } else {
+                db.ref('orders').push(data); alert("Submitted!"); closeModal();
+            }
+        }
+
+        // Chat Logic
+        function toggleChat() {
+            const win = document.getElementById('chat-window');
+            win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+            if(win.style.display === 'flex') {
+                db.ref('chats/'+myID).on('value', snap => {
+                    const box = document.getElementById('chat-box'); box.innerHTML = "";
+                    snap.forEach(msg => {
+                        const m = msg.val();
+                        const cls = m.role==='user'?'bg-blue-100 self-end':'bg-white self-start';
+                        box.innerHTML += `<div class="${cls} p-2 rounded-lg text-sm max-w-[80%]">${m.text}</div>`;
+                    });
+                    box.scrollTop = box.scrollHeight;
+                });
+            }
+        }
+        function sendChat() {
+            const txt = document.getElementById('chat-msg').value; if(!txt) return;
+            db.ref('chats/'+myID).push({ role: 'user', text: txt });
+            document.getElementById('chat-msg').value = "";
+        }
+
+        // Admin Access & Features
+        function adminAccess() {
+            const pin = prompt("Admin Pin:");
+            if(pin === "787648255") {
+                document.getElementById('admin-panel').style.display = 'block';
+                loadAdminData();
+            }
+        }
+
+        function loadAdminData() {
+            // Load Orders/Requests with Zoomable Photos
+            db.ref('orders').on('value', snap => {
+                const list = document.getElementById('admin-data-list'); list.innerHTML = "";
+                snap.forEach(ord => {
+                    const v = ord.val();
+                    list.innerHTML += `
+                        <div class="admin-card text-xs">
+                            <p><b>Cat:</b> ${v.cat}</p>
+                            <p><b>Name:</b> ${v.name} | <b>Phone:</b> ${v.phone}</p>
+                            <p><b>Desc:</b> ${v.desc}</p>
+                            ${v.photo ? `<img src="${v.photo}" class="mt-2 w-20 h-20 rounded border cursor-zoom-in" onclick="zoomImg('${v.photo}')">` : ''}
+                        </div>`;
+                });
+            });
+
+            // Load Chat List for Admin to Reply
+            db.ref('chats').on('value', snap => {
+                const list = document.getElementById('admin-chat-list'); list.innerHTML = "";
+                snap.forEach(user => {
+                    list.innerHTML += `
+                        <div class="admin-card flex justify-between items-center">
+                            <span>User: ${user.key}</span>
+                            <button onclick="adminReply('${user.key}')" class="bg-green-600 text-white px-3 py-1 rounded">REPLY</button>
+                        </div>`;
+                });
+            });
+        }
+
+        function adminReply(uid) {
+            const txt = prompt("Message to User:");
+            if(txt) db.ref('chats/'+uid).push({ role: 'admin', text: txt });
+        }
+
+        function zoomImg(src) {
+            const z = document.createElement('div');
+            z.style = "position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:9000;display:flex;align-items:center;justify-content:center;";
+            z.innerHTML = `<img src="${src}" style="max-width:95%; max-height:95%;">`;
+            z.onclick = () => z.remove();
+            document.body.appendChild(z);
+        }
+    </script>
+</body>
+</html>
